@@ -2,9 +2,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import sharp from 'sharp'
+import { Buffer } from 'node:buffer'
 import { resolve } from 'path'
 import { writeFile } from 'fs/promises'
-import { Buffer } from 'buffer'
+import { showcaseHardeningPlugin } from './scripts/vite-plugin-showcase-hardening.mjs'
 
 function profilePlugin() {
   const SIZE = 512
@@ -55,5 +56,13 @@ function profilePlugin() {
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), tailwindcss(), profilePlugin()],
+  plugins: [react(), tailwindcss(), profilePlugin(), ...showcaseHardeningPlugin()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve('index.html'),
+        showcase: resolve('showcase-email-templates/index.html'),
+      },
+    },
+  },
 })

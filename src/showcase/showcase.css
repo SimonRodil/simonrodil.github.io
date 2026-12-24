@@ -1,0 +1,81 @@
+.showcase-stage {
+  background-color: #070b0e;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.13), transparent 58%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size:
+    auto,
+    20px 20px;
+  background-position:
+    center top,
+    center center;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .showcase-stage {
+    padding-bottom: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .showcase-stage {
+    padding-bottom: 1.75rem;
+  }
+}
+
+.showcase-root,
+.showcase-surface {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.showcase-root input,
+.showcase-root textarea,
+.showcase-surface input,
+.showcase-surface textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.showcase-root img,
+.showcase-surface img {
+  -webkit-user-drag: none;
+}
+
+.showcase-no-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+html.showcase-obscured #root,
+html.showcase-obscured .showcase-surface {
+  filter: blur(18px);
+}
+
+@media print {
+  body {
+    display: none !important;
+  }
+}
+
+.showcase-preview-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(115, 115, 115, 0.55) transparent;
+}
+
+.showcase-preview-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.showcase-preview-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.showcase-preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(115, 115, 115, 0.55);
+  border-radius: 9999px;
+}

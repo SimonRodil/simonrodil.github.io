@@ -23,7 +23,6 @@ export const resume = {
     github: 'https://github.com/simonrodil',
     instagram: 'https://instagram.com/simonrodil',
     devto: 'https://dev.to/simonrodil',
-    whatsapp: '+34624362700',
   },
   nav: [
     { id: 'about', label: 'About' },

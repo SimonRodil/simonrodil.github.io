@@ -1,17 +1,19 @@
 import { motion } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 
-export function LanguageToggle() {
+export function LanguageToggle({ disableHover = false }) {
   const { lang, toggleLang } = useLanguage()
 
   return (
     <motion.button
       type="button"
       onClick={toggleLang}
-      className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
+      className={`flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[var(--color-muted)] ${
+        disableHover ? '' : 'transition-colors hover:text-[var(--color-text)]'
+      }`}
       aria-label={lang === 'en' ? 'Cambiar a español' : 'Switch to English'}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
+      whileHover={disableHover ? undefined : { scale: 1.1 }}
+      whileTap={disableHover ? undefined : { scale: 0.9 }}
     >
       <svg
         width="14" height="14" viewBox="0 0 24 24"

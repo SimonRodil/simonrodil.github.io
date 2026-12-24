@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { SiWhatsapp, SiGmail } from 'react-icons/si'
+import { SiGmail } from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa'
 import { useLanguage } from '../context/LanguageContext'
 
 const brands = {
   linkedin: { hex: '#0077B5', label: 'LinkedIn' },
-  whatsapp: { hex: '#25D366', label: 'WhatsApp' },
   email: { hex: '#38bdf8', label: 'Email' },
 }
 
@@ -122,10 +121,6 @@ function LinkedInIcon() {
   return <FaLinkedin className="h-5 w-5" />
 }
 
-function WhatsAppIcon() {
-  return <SiWhatsapp className="h-5 w-5" />
-}
-
 function EmailIcon() {
   return <SiGmail className="h-5 w-5" />
 }
@@ -147,7 +142,7 @@ export function Footer() {
   useEffect(() => {
     if (highlightIndex < 0) return
     const timer = setTimeout(() => {
-      if (highlightIndex >= 2) {
+      if (highlightIndex >= 1) {
         setHighlightIndex(-1)
       } else {
         setHighlightIndex(highlightIndex + 1)
@@ -166,19 +161,6 @@ export function Footer() {
       description: data.contact.linkedin.replace('https://', ''),
       cta: data.labels.letsConnect,
     },
-    ...(data.contact.whatsapp
-      ? [
-          {
-            brand: 'whatsapp',
-            href: `https://wa.me/${data.contact.whatsapp.replace(/[^0-9]/g, '')}`,
-            target: '_blank',
-            icon: <WhatsAppIcon />,
-            title: 'WhatsApp',
-            description: data.contact.whatsapp,
-            cta: data.labels.letsTalk,
-          },
-        ]
-      : []),
     {
       brand: 'email',
       href: `mailto:${data.contact.email}`,
@@ -205,7 +187,7 @@ export function Footer() {
           {data.labels.contact}
         </motion.h2>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
           {cards.map((card, i) => (
             <TiltCard key={card.brand} {...card} highlighted={highlightIndex === i} />
           ))}

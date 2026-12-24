@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { SHOW_CV_DOWNLOAD } from '../config/features'
 import { useLanguage } from '../context/LanguageContext'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { LanguageToggle } from './LanguageToggle'
@@ -50,13 +51,15 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <LanguageToggle />
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('open-download-modal'))}
-            className="hidden cursor-pointer rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] sm:inline-block"
-          >
-            {data.labels.downloadPdf}
-          </button>
+          {SHOW_CV_DOWNLOAD && (
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-download-modal'))}
+              className="hidden cursor-pointer rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] sm:inline-block"
+            >
+              {data.labels.downloadPdf}
+            </button>
+          )}
         </div>
       </div>
     </header>

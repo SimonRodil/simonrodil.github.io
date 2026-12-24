@@ -13,6 +13,10 @@ public/profile.png
 dist-ssr
 *.local
 
+# Local showcase sources and access note (client metadata stays out of the repo)
+scripts/showcase-sources.local.json
+showcase-access.local.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

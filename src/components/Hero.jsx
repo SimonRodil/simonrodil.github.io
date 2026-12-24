@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SHOW_CV_DOWNLOAD } from '../config/features'
 import { useLanguage } from '../context/LanguageContext'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useTypingEffect } from '../hooks/useTypingEffect'
@@ -60,6 +61,8 @@ export function Hero({ onContactClick }) {
   }, [avatarAction])
 
   useEffect(() => {
+    if (!SHOW_CV_DOWNLOAD) return undefined
+
     const handler = () => setDownloadOpen(true)
     window.addEventListener('open-download-modal', handler)
     return () => window.removeEventListener('open-download-modal', handler)
@@ -135,13 +138,15 @@ export function Hero({ onContactClick }) {
             >
               {data.labels.contact}
             </a>
-            <button
-              type="button"
-              onClick={() => setDownloadOpen(true)}
-              className="cursor-pointer rounded-lg border border-[var(--color-border)] px-5 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)]"
-            >
-              {data.labels.downloadPdf}
-            </button>
+            {SHOW_CV_DOWNLOAD && (
+              <button
+                type="button"
+                onClick={() => setDownloadOpen(true)}
+                className="cursor-pointer rounded-lg border border-[var(--color-border)] px-5 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)]"
+              >
+                {data.labels.downloadPdf}
+              </button>
+            )}
             {isDesktop && <BackgroundSelector />}
           </motion.div>
         </div>
@@ -206,7 +211,7 @@ export function Hero({ onContactClick }) {
       </motion.div>
 
       <AnimatePresence>
-        {downloadOpen && (
+        {SHOW_CV_DOWNLOAD && downloadOpen && (
           <motion.div
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
             initial={{ opacity: 0 }}
