@@ -4,10 +4,10 @@ export const resume = {
     pdfPath: 'resume-en.pdf',
     title: 'Simón Rodil — Portfolio CV',
     description:
-      'Simón Rodil — Web Developer & CRM Technician. Portfolio CV with experience in React, CRM development, and full-stack web.',
+      'Simón Rodil — CRM Technical Specialist & Frontend Developer. Portfolio CV with experience in React, CRM development, and full-stack web.',
   },
   name: 'Simon Rodil',
-  title: 'Web Developer & CRM Technician',
+  title: 'CRM Technical Specialist & Frontend Developer',
   typingRoles: [
     'Full-Stack Developer',
     'Web Developer',
@@ -51,6 +51,7 @@ export const resume = {
   experience: [
     {
       company: 'CodeCrew (CA), USA (Remote)',
+      companyUrl: 'https://codecrew.us',
       role: 'Frontend Developer',
       period: 'Dec 2021 — Present',
       bullets: [
@@ -61,6 +62,14 @@ export const resume = {
         'Managing dependencies and environment automations using Ruby and gems in workflows associated with development, testing, and maintenance of digital projects.',
         'Development of interactive experiences, forms, and pages focused on acquisition, conversion, and smooth navigation in web and marketing environments.',
         'Advanced customization in Salesforce Marketing Cloud using AMPscript and SSJS for dynamic campaigns and segmented content, including Journey Builder, Automation Studio, and Cloud Pages integrated with Salesforce, Mailchimp, Klaviyo, Braze, Iterable, and HubSpot.',
+        'Designed and executed end-to-end multichannel CRM strategies and communication plans focused on email, push notifications, and in-app messaging to maximize user retention and engagement.',
+        'Integrated e-commerce platforms such as Magento, Shopify, and custom systems with Klaviyo and Iterable.',
+        'Extracted, segmented, and analyzed customer data using SQL from relational databases and bulk data files to power marketing automations.',
+        'Activated behavioral, transactional, and demographic data to generate measurable insights, key success metrics, and weekly/monthly campaign performance reporting.',
+        'Architected custom customer data schemas and profile attributes in Klaviyo, Iterable, and Salesforce to enable advanced logic such as loyalty tiers, unique coupons, and recent product history.',
+        'Performed advanced technical configuration and developed personalized campaigns in Salesforce Marketing Cloud using AMPscript and SSJS for dynamic content and A/B testing.',
+        'Implemented and optimized automated journeys and customer lifecycle interactions using Journey Builder and Automation Studio in Salesforce Marketing Cloud.',
+        'Developed Python-powered AI tools, using models and assistants such as Claude, OpenCode, and Copilot, to improve efficiency and scalability and automate manual CRM tasks in Klaviyo, Iterable, and Salesforce.',
       ],
     },
     {
@@ -72,7 +81,13 @@ export const resume = {
         'Set up domains, hosting, and CMS according to the needs of each niche.',
         'Build dynamic frontends with JavaScript, Tailwind, and modern design patterns.',
         'SQL Database Management and Administration.',
-        'Hosting optimization for faster loading of your projects.'
+        'Hosting optimization for faster loading of your projects.',
+        'Built web interfaces with HTML5, CSS3, JavaScript, and Blade, prioritizing usability, cross-browser compatibility, and reusable components.',
+        'Developed full stack web applications with a special focus on PHP and Laravel, implementing business logic, secure authentication, admin dashboards, and custom features.',
+        'Designed, developed, and maintained robust backends for web projects, integrating SQL databases and scalable architectures focused on performance and stability.',
+        'Developed REST APIs and web services to integrate applications with third-party systems, CRMs, and business- and automation-oriented digital platforms.',
+        'Deployed and maintained applications and APIs in traditional hosting and cloud environments, including server, DNS, domain, and SSL configuration and basic CI/CD processes.',
+        'Provided support in complementary technologies using AI, such as React, Vue.js, Node.js, and Python, when project requirements called for more interactive features or specific integrations; also developed tools to accelerate code generation, refactoring, testing, and technical documentation within the development lifecycle.',
       ],
     },
   ],

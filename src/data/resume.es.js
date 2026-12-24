@@ -4,10 +4,10 @@ export const resume = {
     pdfPath: 'resume-es.pdf',
     title: 'Simón Rodil — CV Portafolio',
     description:
-      'Simón Rodil — Desarrollador Web y Técnico de CRM. CV portafolio con experiencia en React, desarrollo CRM y web full-stack.',
+      'Simón Rodil — CRM Technical Specialist & Desarrollador Frontend. CV portafolio con experiencia en React, desarrollo CRM y web full-stack.',
   },
   name: 'Simon Rodil',
-  title: 'Desarrollador Web y Técnico de CRM',
+  title: 'CRM Technical Specialist & Desarrollador Frontend',
   typingRoles: [
     'Desarrollador Full-Stack',
     'Desarrollador Web',
@@ -51,6 +51,7 @@ export const resume = {
   experience: [
     {
       company: 'CodeCrew (CA), USA (Remoto, Teletrabajo)',
+      companyUrl: 'https://codecrew.us',
       role: 'Desarrollador Frontend',
       period: 'Diciembre 2021 — Actualidad',
       bullets: [
@@ -61,6 +62,14 @@ export const resume = {
         'Gestión de dependencias y automatizaciones del entorno mediante Ruby y gems en flujos de trabajo asociados al desarrollo, testing y mantenimiento de proyectos digitales.',
         'Desarrollo de experiencias interactivas, formularios y páginas orientadas a captación, conversión y navegación fluida en entornos web y marketing.',
         'Implementación de personalización avanzada en Salesforce Marketing Cloud mediante AMPscript y SSJS para campañas dinámicas y contenido segmentado, incluyendo Journey Builder, Automation Studio y Cloud Pages integrados con Salesforce, Mailchimp, Klaviyo, Braze, Iterable y HubSpot.',
+        'Diseño y ejecución de estrategias CRM multicanal end-to-end y planes de comunicación enfocados en email, push notifications e in-app messaging para maximizar la retención y el engagement del usuario.',
+        'Integración de plataformas de comercio electrónico como Magento, Shopify y sistemas personalizados con Klaviyo e Iterable.',
+        'Extracción, segmentación y análisis de datos de clientes empleando SQL a partir de bases de datos relacionales y archivos de datos masivos para alimentar automatizaciones de marketing.',
+        'Activación de datos comportamentales, transaccionales y demográficos para generar insights medibles, métricas clave de éxito y reporting semanal/mensual del rendimiento de campañas.',
+        'Arquitectura de esquemas de datos de clientes personalizados y atributos de perfil en Klaviyo, Iterable y Salesforce para habilitar lógica avanzada como niveles de fidelidad, cupones únicos e historial de últimos productos.',
+        'Configuración técnica avanzada y desarrollo de campañas personalizadas en Salesforce Marketing Cloud utilizando AMPscript y SSJS para contenido dinámico y pruebas A/B.',
+        'Implementación y optimización de journeys automatizados e interacciones del ciclo de vida del cliente mediante Journey Builder y Automation Studio en Salesforce Marketing Cloud.',
+        'Desarrollo de herramientas de IA impulsadas por Python, utilizando modelos y asistentes como Claude, OpenCode y Copilot, para mejorar la eficiencia, la escalabilidad y automatizar tareas manuales de CRM en Klaviyo, Iterable y Salesforce.',
       ],
     },
     {
@@ -72,7 +81,13 @@ export const resume = {
         'Configuro dominios, hosting y CMS según las necesidades de cada niche.',
         'Construyo frontends dinámicos con JavaScript, Tailwind y patrones modernos.',
         'Manejo y Administración de base de datos en SQL',
-        'Optimizacion de hosting para carga mas rapida de sus proyectos.'
+        'Optimizacion de hosting para carga mas rapida de sus proyectos.',
+        'Construcción de interfaces web con HTML5, CSS3, JavaScript y Blade, priorizando la usabilidad, compatibilidad entre navegadores y componentes reutilizables.',
+        'Desarrollo de aplicaciones web full stack con especial enfoque en PHP y Laravel, implementando lógica de negocio, autenticación segura, paneles de administración y funcionalidades personalizadas.',
+        'Diseño, desarrollo y mantenimiento de backends robustos para proyectos web, con integración de bases de datos SQL y arquitecturas escalables enfocadas en rendimiento y estabilidad.',
+        'Desarrollo de APIs REST y servicios web para integrar aplicaciones con sistemas de terceros, CRMs y plataformas digitales orientadas al negocio y la automatización.',
+        'Despliegue y mantenimiento de aplicaciones y APIs en entornos de hosting tradicional y en la nube, incluyendo configuración de servidores, DNS, dominios, SSL y procesos básicos de CI/CD.',
+        'Soporte en tecnologías complementarias utilizando IA como React, Vue.js, Node.js y Python cuando los requerimientos del proyecto demandan funcionalidades más interactivas o integraciones específicas; también desarrollo de herramientas para acelerar la generación de código, refactorización, pruebas y documentación técnica dentro del ciclo de desarrollo.',
       ],
     }
   ],

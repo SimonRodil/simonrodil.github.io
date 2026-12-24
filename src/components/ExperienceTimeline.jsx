@@ -39,7 +39,20 @@ export function ExperienceTimeline() {
                 <h3 className="text-lg font-semibold">{job.role}</h3>
                 <span className="text-sm text-[var(--color-accent)]">{job.period}</span>
               </div>
-              <p className="mt-1 text-sm text-[var(--color-muted)]">{job.company}</p>
+              <p className="mt-1 text-sm text-[var(--color-muted)]">
+                {job.companyUrl ? (
+                  <a
+                    href={job.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-[var(--color-border)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
+                  >
+                    {job.company}
+                  </a>
+                ) : (
+                  job.company
+                )}
+              </p>
               <ul className="mt-4 space-y-2 text-sm text-[var(--color-muted)]">
                 {job.bullets.map((bullet) => (
                   <li key={bullet} className="flex gap-2">
