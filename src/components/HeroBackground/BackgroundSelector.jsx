@@ -1,13 +1,24 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
-import { GiDeathStar, GiWizardFace } from 'react-icons/gi'
-import { IoFlash } from 'react-icons/io5'
+import { UniverseIcon } from '../UniverseIcon'
 import { useUniverse } from './UniverseContext'
 
+function WizardIcon(props) {
+  return <UniverseIcon name="wizard" {...props} />
+}
+
+function FlashIcon(props) {
+  return <UniverseIcon name="flash" {...props} />
+}
+
+function DeathStarIcon(props) {
+  return <UniverseIcon name="death-star" {...props} />
+}
+
 const universeIcons = {
-  lotr: GiWizardFace,
-  harry: IoFlash,
-  starwars: GiDeathStar,
+  lotr: WizardIcon,
+  harry: FlashIcon,
+  starwars: DeathStarIcon,
 }
 
 const universeColors = {

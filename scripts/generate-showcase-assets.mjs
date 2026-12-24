@@ -376,13 +376,15 @@ async function captureMode({ client, slug, sourceUrl, mode }) {
   })
   const png = Buffer.from(capture.data, 'base64')
 
-  const previewBuffer = await sharp(png).webp({ quality: 84, effort: 5 }).toBuffer()
+  const previewBuffer = await sharp(png)
+    .webp({ quality: 74, effort: 5, smartSubsample: true })
+    .toBuffer()
 
   const thumbHeight = Math.min(viewport.thumbHeight, dimensions.height)
   const thumbBuffer = await sharp(png)
     .extract({ left: 0, top: 0, width: viewport.width, height: thumbHeight })
     .resize(viewport.width, viewport.thumbHeight, { fit: 'cover', position: 'top' })
-    .webp({ quality: 82 })
+    .webp({ quality: 72, effort: 5, smartSubsample: true })
     .toBuffer()
 
   return {

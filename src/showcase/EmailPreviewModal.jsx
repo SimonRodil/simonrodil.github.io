@@ -41,32 +41,29 @@ export function EmailPreviewModal({ email, onClose }) {
   const showLoading = !currentAsset
 
   useEffect(() => {
-    let cancelled = false
+    if (assets[mode]) return undefined
 
-    for (const previewMode of ['desktop', 'mobile']) {
-      loadAssetUrl(email.previews[previewMode])
-        .then((url) => {
-          if (!cancelled) {
-            setAssets((current) => ({
-              ...current,
-              [previewMode]: { status: 'ready', url },
-            }))
-          }
-        })
-        .catch(() => {
-          if (!cancelled) {
-            setAssets((current) => ({
-              ...current,
-              [previewMode]: { status: 'error' },
-            }))
-          }
-        })
-    }
+    let cancelled = false
+    loadAssetUrl(email.previews[mode])
+      .then((url) => {
+        if (!cancelled) {
+          setAssets((current) =>
+            current[mode] ? current : { ...current, [mode]: { status: 'ready', url } },
+          )
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setAssets((current) =>
+            current[mode] ? current : { ...current, [mode]: { status: 'error' } },
+          )
+        }
+      })
 
     return () => {
       cancelled = true
     }
-  }, [email])
+  }, [assets, email, mode])
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0

@@ -73,6 +73,8 @@ export function ProjectCard({ project, index }) {
             <img
               src={getSrc(images[0])}
               alt={project.name}
+              loading="lazy"
+              decoding="async"
               className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
@@ -131,6 +133,7 @@ export function ProjectCard({ project, index }) {
                   <img
                     src={getSrc(images[imgIndex])}
                     alt={project.name}
+                    decoding="async"
                     className="w-full aspect-video rounded-t-xl object-cover"
                   />
                   {images.length > 1 && (

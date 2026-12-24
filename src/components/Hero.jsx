@@ -1,11 +1,14 @@
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { SHOW_CV_DOWNLOAD } from '../config/features'
 import { useLanguage } from '../context/LanguageContext'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useTypingEffect } from '../hooks/useTypingEffect'
 import { BackgroundSelector, useUniverse } from './HeroBackground'
-import { YouTubeBackground } from './YouTubeBackground'
+
+const YouTubeBackground = lazy(() =>
+  import('./YouTubeBackground').then((module) => ({ default: module.YouTubeBackground })),
+)
 
 const container = {
   hidden: {},
@@ -86,7 +89,9 @@ export function Hero({ onContactClick }) {
       <AnimatePresence mode="wait">
         {isDesktop && activeUniverse && (
           <motion.div key={activeUniverse} className="absolute inset-0 z-0">
-            <YouTubeBackground activeUniverse={activeUniverse} />
+            <Suspense fallback={null}>
+              <YouTubeBackground activeUniverse={activeUniverse} />
+            </Suspense>
           </motion.div>
         )}
       </AnimatePresence>
@@ -191,6 +196,8 @@ export function Hero({ onContactClick }) {
             <motion.img
               src={profileSrc}
               alt={data.name}
+              fetchPriority="high"
+              decoding="async"
               className="relative h-56 w-56 rounded-full border-2 border-[var(--color-border)] object-cover md:h-72 md:w-72"
               animate={
                 avatarAction === 'pop'

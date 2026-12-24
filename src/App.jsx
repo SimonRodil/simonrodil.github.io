@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AnimatedCounter } from './components/AnimatedCounter'
 import { SEO } from './components/SEO'
@@ -6,13 +7,16 @@ import { ExperienceTimeline } from './components/ExperienceTimeline'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { TechMarquee } from './components/TechMarquee'
 import { ProjectCard } from './components/ProjectCard'
 import { Section } from './components/Section'
 import { Sidebar } from './components/Sidebar'
 import { SiteBackground } from './components/SiteBackground'
 import { LanguageProvider, useLanguage } from './context/LanguageContext'
 import { UniverseProvider } from './components/HeroBackground'
+
+const TechMarquee = lazy(() =>
+  import('./components/TechMarquee').then((module) => ({ default: module.TechMarquee })),
+)
 
 function MainContent() {
   const { data, lang } = useLanguage()
@@ -27,7 +31,16 @@ function MainContent() {
         transition={{ duration: 0.35 }}
       >
         <Hero onContactClick={() => window.dispatchEvent(new CustomEvent('start-contact-highlight'))} />
-        <TechMarquee />
+        <Suspense
+          fallback={
+            <div
+              className="mb-[75px] h-[82px] w-full border-y border-[var(--color-border)] bg-[var(--color-bg)]"
+              aria-hidden="true"
+            />
+          }
+        >
+          <TechMarquee />
+        </Suspense>
 
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <div className="grid gap-12 lg:grid-cols-[280px_1fr] lg:gap-16">

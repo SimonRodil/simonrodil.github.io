@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { SiGmail } from 'react-icons/si'
-import { FaLinkedin } from 'react-icons/fa'
 import { useLanguage } from '../context/LanguageContext'
+import { BrandIcon } from './BrandIcon'
 
 const brands = {
   linkedin: { hex: '#0077B5', label: 'LinkedIn' },
@@ -118,11 +117,11 @@ function TiltCard({ brand, href, target, icon, title, description, cta, highligh
 }
 
 function LinkedInIcon() {
-  return <FaLinkedin className="h-5 w-5" />
+  return <BrandIcon name="linkedin" className="h-5 w-5" />
 }
 
 function EmailIcon() {
-  return <SiGmail className="h-5 w-5" />
+  return <BrandIcon name="gmail" className="h-5 w-5" />
 }
 
 export function Footer() {

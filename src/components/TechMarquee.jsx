@@ -1,13 +1,6 @@
-import StackIcon from 'tech-stack-icons'
-import {
-  SiShopify,
-  SiHubspot,
-  SiMailchimp,
-  SiSalesforce,
-  SiHostinger,
-  SiGodaddy,
-} from 'react-icons/si'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { BrandIcon } from './BrandIcon'
+import { TechStackIcon } from './TechStackIcon'
 
 function LetterIcon({ letters, color }) {
   return (
@@ -26,19 +19,6 @@ function LetterIcon({ letters, color }) {
       </text>
     </svg>
   )
-}
-
-function SiIcon({ icon, color, className }) {
-  const icons = {
-    shopify: SiShopify,
-    hubspot: SiHubspot,
-    mailchimp: SiMailchimp,
-    salesforce: SiSalesforce,
-    hostinger: SiHostinger,
-    godaddy: SiGodaddy,
-  }
-  const Icon = icons[icon]
-  return Icon ? <Icon className={className} style={{ color }} /> : null
 }
 
 function RawSvg({ svg, className }) {
@@ -119,13 +99,9 @@ export function TechMarquee() {
             className="flex shrink-0 items-center gap-2.5 transition-all duration-300 hover:scale-110"
           >
             {'icon' in tech ? (
-              <StackIcon
-                name={tech.icon}
-                variant="dark"
-                className="h-8 w-8 shrink-0"
-              />
+              <TechStackIcon name={tech.icon} className="h-8 w-8 shrink-0" />
             ) : 'si' in tech ? (
-              <SiIcon icon={tech.si} color={tech.color} className="h-8 w-8 shrink-0" />
+              <BrandIcon name={tech.si} color={tech.color} className="h-8 w-8 shrink-0" />
             ) : 'svg' in tech ? (
               <RawSvg svg={tech.svg} className="block h-8 w-8 shrink-0" />
             ) : (
