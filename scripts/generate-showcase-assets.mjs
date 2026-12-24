@@ -68,6 +68,14 @@ const CHROME_FLAGS = [
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+function withTimeout(promise, ms, label) {
+  let timer
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Timed out after ${ms}ms: ${label}`)), ms)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
+}
+
 function parseEnvFile(contents) {
   const values = {}
   for (const line of contents.split('\n')) {
@@ -290,7 +298,12 @@ async function waitForRender(client) {
 
   await evaluate(
     client,
-    `document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true`,
+    `document.fonts && document.fonts.ready
+      ? Promise.race([
+          document.fonts.ready.then(() => true),
+          new Promise((resolve) => setTimeout(() => resolve(true), 4000)),
+        ])
+      : true`,
     true,
   )
 
@@ -363,17 +376,21 @@ async function captureMode({ client, slug, sourceUrl, mode }) {
     )
   }
 
-  const capture = await client.send('Page.captureScreenshot', {
-    format: 'png',
-    captureBeyondViewport: true,
-    clip: {
-      x: 0,
-      y: 0,
-      width: viewport.width,
-      height: dimensions.height,
-      scale: 1,
-    },
-  })
+  const capture = await withTimeout(
+    client.send('Page.captureScreenshot', {
+      format: 'png',
+      captureBeyondViewport: true,
+      clip: {
+        x: 0,
+        y: 0,
+        width: viewport.width,
+        height: dimensions.height,
+        scale: 1,
+      },
+    }),
+    60000,
+    `screenshot ${slug} (${mode})`,
+  )
   const png = Buffer.from(capture.data, 'base64')
 
   const previewBuffer = await sharp(png)
@@ -397,6 +414,35 @@ async function captureMode({ client, slug, sourceUrl, mode }) {
   }
 }
 
+async function prepareSourceUrl(source, outputDir) {
+  let html = await readFile(source.filePath, 'utf8')
+  const year = String(new Date().getFullYear())
+
+  html = html
+    .replace(/\{%\s*current_year\s*%\}/gi, year)
+    .replace(/\*\|CURRENT_YEAR\|\*/gi, year)
+
+  if (Array.isArray(source.localAssetDirs) && source.localAssetDirs.length > 0) {
+    const urls = [...new Set(html.match(/https?:\/\/[^"'\s)]+/g) ?? [])]
+
+    for (const url of urls) {
+      const fileName = decodeURIComponent(path.basename(url.split('?')[0]))
+
+      for (const dir of source.localAssetDirs) {
+        const candidate = path.join(dir, fileName)
+        if (existsSync(candidate)) {
+          html = html.split(url).join(pathToFileURL(candidate).href)
+          break
+        }
+      }
+    }
+  }
+
+  const localFile = path.join(outputDir, `${source.slug}.html`)
+  await writeFile(localFile, html)
+  return pathToFileURL(localFile).href
+}
+
 async function main() {
   const sources = await loadSources()
   const sourceFiles = sources.map((source) => {
@@ -417,12 +463,14 @@ async function main() {
   try {
     await rm(PUBLIC_SHOWCASE_DIR, { recursive: true, force: true })
     await mkdir(PAYLOAD_DIR, { recursive: true })
+    const localSourcesDir = path.join(userDataDir, 'local-sources')
+    await mkdir(localSourcesDir, { recursive: true })
 
     client = await connectToPage(port)
     const emails = []
 
     for (const source of sourceFiles) {
-      const sourceUrl = pathToFileURL(source.filePath).href
+      const sourceUrl = await prepareSourceUrl(source, localSourcesDir)
       const desktop = await captureMode({ client, slug: source.slug, sourceUrl, mode: 'desktop' })
       const mobile = await captureMode({ client, slug: source.slug, sourceUrl, mode: 'mobile' })
 

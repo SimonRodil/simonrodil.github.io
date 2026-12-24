@@ -30,6 +30,7 @@ export const showcaseCopy = {
       'food-drink': 'Food & Beverage',
       'home-services': 'Home Services',
       fashion: 'Fashion',
+      tech: 'Technology',
     },
     card: {
       open: 'Open preview',
@@ -84,6 +85,7 @@ export const showcaseCopy = {
       'food-drink': 'Alimentos y bebidas',
       'home-services': 'Servicios para el hogar',
       fashion: 'Moda',
+      tech: 'Tecnología',
     },
     card: {
       open: 'Abrir preview',
